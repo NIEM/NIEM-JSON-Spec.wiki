@@ -1,0 +1,4 @@
+- in src/macros.m4:
+   - [ ] Update specified version (`MACRO_SPECIFIED_VERSION`)
+   - [ ] Update document version (`MACRO_DOCUMENT_VERSION`)
+   - [ ] Update document date (`2020-05-29`)
