@@ -32,7 +32,7 @@ You can create a date value property in a context:
     }
   },
   "nc:Date": {
-    "dateValue": "2020-03-04"
+    "dateValue": "1970-01-01"
   }
 }
 ```
