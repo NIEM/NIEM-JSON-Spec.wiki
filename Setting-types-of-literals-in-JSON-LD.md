@@ -9,7 +9,7 @@ You can set the type in the data:
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "xs": "http://www.w3.org/2001/XMLSchema#"
   },
-  "nc:PersonBirthDate": {
+  "nc:Date": {
     "rdf:value": {
       "@value": "1970-01-01",
       "@type": "xs:date"
@@ -31,7 +31,7 @@ You can create a date value property in a context:
       "@type": "xs:date"
     }
   },
-  "nc:PersonBirthDate": {
+  "nc:Date": {
     "dateValue": "2020-03-04"
   }
 }
@@ -40,7 +40,7 @@ You can create a date value property in a context:
 Both yield the same RDF:
 
 ```
-_:b0 <http://release.niem.gov/niem/niem-core/5.0/PersonBirthDate> _:b1 .
+_:b0 <http://release.niem.gov/niem/niem-core/5.0/Date> _:b1 .
 _:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#value> "2020-03-04"^^<http://www.w3.org/2001/XMLSchema#date> .
 ```
 
