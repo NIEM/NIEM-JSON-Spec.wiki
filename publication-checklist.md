@@ -5,5 +5,5 @@ Before committing & tagging in git:
    - [ ] Update `MACRO_DOCUMENT_DATE`: the publication date of the document
 - [ ] Update `README.md`
 - [ ] Update `publish/README.md`
-
- 
+- [ ] Rebuild
+    - ./run build
