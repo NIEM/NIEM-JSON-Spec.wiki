@@ -20,3 +20,50 @@ Provide this step to add the context from the message specification to an instan
 In 4.0, we specified literal-to-object conversion.
 
 Enhance it by providing for explicit typing, applying RDF-friendly XML Schema data types.
+
+# Example
+
+Start with a simple message:
+
+```
+{
+  "nc:Date": "1970-01-01"
+}
+```
+
+…and its context, contained by its message specification:
+
+```
+{
+  "nc": "http://release.niem.gov/niem/niem-core/5.0/"
+}
+```
+
+Step 1: Add the context to the instance:
+
+```
+{
+  "@context": {
+    "nc": "http://release.niem.gov/niem/niem-core/5.0/"
+  },
+  "nc:Date": "1970-01-01"
+}
+```
+
+Step 2: Do literal-to-object conversion. Augment the context, as needed:
+
+```
+{
+  "@context": {
+    "nc": "http://release.niem.gov/niem/niem-core/5.0/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "xs": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "nc:Date": {
+    "rdf:value": {
+      "@value": "1970-01-01",
+      "@type": "xs:date"
+    }
+  }
+}
+```
