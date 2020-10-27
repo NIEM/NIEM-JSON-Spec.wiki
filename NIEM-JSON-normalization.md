@@ -23,34 +23,119 @@ Enhance it by providing for explicit typing, applying RDF-friendly XML Schema da
 
 # Example
 
-Start with a simple message:
+Take the following XML example:
 
+```xml
+<?xml version="1.0" encoding="US-ASCII"?>
+<nc:Person xmlns:nc="http://release.niem.gov/niem/niem-core/5.0/"
+           xmlns:unece="http://release.niem.gov/niem/codes/unece_rec20/5.0/">
+  <nc:PersonAgeMeasure>
+    <nc:MeasureDecimalValue>42.5</nc:MeasureDecimalValue>
+    <unece:TimeUnitCode>ANN</unece:TimeUnitCode>
+  </nc:PersonAgeMeasure>
+  <nc:PersonBirthDate>
+    <nc:Date>1978-01-01</nc:Date>
+  </nc:PersonBirthDate>
+</nc:Person>
 ```
+
+We'd like to enable a very simple JSON representation, utilizing properties preferred by the developers of the message specification:
+
+```json
 {
-  "nc:Date": "1970-01-01"
+  "person": {
+    "age": {
+      "decimalValue": 42.5,
+      "unit": "ANN"
+    },
+    "birth": {
+      "date": "1978-01-01"
+    }
+  }
 }
 ```
 
-…and its context, contained by its message specification:
+This can be facilitated with a context:
 
-```
+``` json
 {
-  "nc": "http://release.niem.gov/niem/niem-core/5.0/"
+  "nc": "http://release.niem.gov/niem/niem-core/5.0/#",
+  "unece": "http://release.niem.gov/niem/codes/unece_rec20/5.0/#",
+  "person": "nc:Person",
+  "age": "nc:PersonAgeMeasure",
+  "decimalValue": "nc:MeasureDecimalValue",
+  "unit": "unece:TimeUnitCode",
+  "birth": "nc:PersonBirthDate",
+  "date": "nc:Date"
 }
 ```
 
-Step 1: Add the context to the instance:
+JSON-LD compaction yields the following JSON-LD instance. For maximum readability, we here use a context that only has aliases for namespaces.
 
 ```
 {
   "@context": {
-    "nc": "http://release.niem.gov/niem/niem-core/5.0/"
+    "nc": "http://release.niem.gov/niem/niem-core/5.0/#",
+    "unece": "http://release.niem.gov/niem/codes/unece_rec20/5.0/#"
   },
-  "nc:Date": "1970-01-01"
+  "nc:Person": {
+    "nc:PersonAgeMeasure": {
+      "unece:TimeUnitCode": "ANN",
+      "nc:MeasureDecimalValue": 42.5
+    },
+    "nc:PersonBirthDate": {
+      "nc:Date": "1978-01-01"
+    }
+  }
 }
 ```
 
-Step 2: Do literal-to-object conversion. Augment the context, as needed:
+Within this instance, there are 3 places where the values are literals, but the NIEM data model says they should be objects:
+
+- `unece:TimeUnitCode`, which has a string literal, but should have an object with a value based on `xs:token`.
+- `nc:MeasureDecimalValue`, which has a number literal, but should have an object with a value based on `xs:decimal`. Note that JSON-LD by default will type a non-integer number literal as `xs:double`.
+- `nc:Date`, which has a string literal, but should have an object with a value of type `xs:date`.
+
+Step 2: literal-to-object conversion
+
+This stage converts literal values to objects holding properly-typed literal values. Each step includes examples from above.
+
+- Iterate over each property that has a literal value, where the property's definition requires an object value
+    - In the above example, `unece:TimeUnitCode`, `nc:MeasureDecimalValue`, and `nc:Date` have literal values that should be objects.
+- On each property, identify the expected simple type of the simple content of the property according to the NIEM data model.
+    - `unece:TimeUnitCode` has type `unece:TimeCodeType`, which has simple content of type `unece:TimeCodeSimpleType`.
+    - `nc:MeasureDecimalValue` has type `niem-xs:decimal`, which has simple content of type `xs:decimal`.
+    - `nc:Date` has type `niem-xs:date`, which has simple content of type `xs:date`.
+- Identify the nearest base type that appears within the list provided by [RDF Concepts Section 5.1, The XML Schema Built-in Datatypes](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes)
+    - `unece:TimeCodeSimpleType` restricts `xs:token`, which is on the list.
+    - `xs:decimal` is on the list.
+    - `xs:date` is on the list.
+- Replace the literal value of the property with an object that follows the template, where:
+      - `$literal-value` is the literal value
+      - `$type` is the nearest base type on the list
+
+    ```
+    {
+      "rdf:value": {
+        "@value": "$literal-value",
+        "@type": "$type"
+      }
+    }
+    ```
+    
+    - Replace `"unece:TimeCode": "ANN"` with:
+
+        ```
+        "unece:TimeCode: { 
+          "rdf:value": { 
+            "@value": "ANN", 
+            "@type": "xs:token"
+          }
+        }
+        ```
+
+- Augment the context, as needed. 
+
 
 ```
 {

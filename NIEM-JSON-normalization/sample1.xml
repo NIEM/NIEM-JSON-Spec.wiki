@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="US-ASCII"?>
+<nc:Person xmlns:nc="http://release.niem.gov/niem/niem-core/5.0/"
+           xmlns:unece="http://release.niem.gov/niem/codes/unece_rec20/5.0/">
+  <nc:PersonAgeMeasure>
+    <nc:MeasureDecimalValue>42</nc:MeasureDecimalValue>
+    <unece:TimeUnitCode>ANN</unece:TimeUnitCode>
+  </nc:PersonAgeMeasure>
+  <nc:PersonBirthDate>
+    <nc:Date>1978-01-01</nc:Date>
+  </nc:PersonBirthDate>
+</nc:Person>
