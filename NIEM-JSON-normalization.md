@@ -111,8 +111,8 @@ This stage converts literal values to objects holding properly-typed literal val
     - `xs:decimal` is on the list.
     - `xs:date` is on the list.
 - Replace the literal value of the property with an object that follows the template, where:
-      - `$literal-value` is the literal value
-      - `$type` is the nearest base type on the list
+    - `$literal-value` is the literal value
+    - `$type` is the nearest base type on the list
 
     ```
     {
