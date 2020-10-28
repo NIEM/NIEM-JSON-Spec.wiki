@@ -70,7 +70,7 @@ This can be facilitated with a context:
 }
 ```
 
-JSON-LD compaction yields the following JSON-LD instance. For maximum readability, we here use a context that only has aliases for namespaces.
+JSON-LD compaction yields the following JSON-LD instance. For maximum readability, we here use a context that only has aliases for namespaces. [playground link](https://json-ld.org/playground/#startTab=tab-compacted&json-ld=%7B%22%40context%22%3A%7B%22nc%22%3A%22http%3A%2F%2Frelease.niem.gov%2Fniem%2Fniem-core%2F5.0%2F%23%22%2C%22unece%22%3A%22http%3A%2F%2Frelease.niem.gov%2Fniem%2Fcodes%2Funece_rec20%2F5.0%2F%23%22%2C%22person%22%3A%22nc%3APerson%22%2C%22age%22%3A%22nc%3APersonAgeMeasure%22%2C%22decimalValue%22%3A%22nc%3AMeasureDecimalValue%22%2C%22unit%22%3A%22unece%3ATimeUnitCode%22%2C%22birth%22%3A%22nc%3APersonBirthDate%22%2C%22date%22%3A%22nc%3ADate%22%7D%2C%22person%22%3A%7B%22age%22%3A%7B%22decimalValue%22%3A42.5%2C%22unit%22%3A%22ANN%22%7D%2C%22birth%22%3A%7B%22date%22%3A%221978-01-01%22%7D%7D%7D&context=%7B%22nc%22%3A%22http%3A%2F%2Frelease.niem.gov%2Fniem%2Fniem-core%2F5.0%2F%23%22%2C%22unece%22%3A%22http%3A%2F%2Frelease.niem.gov%2Fniem%2Fcodes%2Funece_rec20%2F5.0%2F%23%22%7D)
 
 ```
 {
@@ -123,7 +123,7 @@ This stage converts literal values to objects holding properly-typed literal val
     }
     ```
     
-    - Replace `"unece:TimeCode": "ANN"` with:
+    - For example, replace `"unece:TimeCode": "ANN"` with:
 
         ```
         "unece:TimeCode: { 
@@ -133,9 +133,8 @@ This stage converts literal values to objects holding properly-typed literal val
           }
         }
         ```
-
-- Augment the context, as needed. 
-
+        
+        The remaining properties are listed in the full instance below.
 
 ```
 {
