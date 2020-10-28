@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="US-ASCII"?>
+<nc:PersonBirthDate xmlns:nc="http://release.niem.gov/niem/niem-core/5.0/">
+  <nc:Date>1978-01-01</nc:Date>
+</nc:PersonBirthDate>

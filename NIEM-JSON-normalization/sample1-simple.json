@@ -1,0 +1,11 @@
+{
+  "person": {
+    "age": {
+      "decimalValue": 42.5,
+      "unit": "ANN"
+    },
+    "birth": {
+      "date": "1978-01-01"
+    }
+  }
+}

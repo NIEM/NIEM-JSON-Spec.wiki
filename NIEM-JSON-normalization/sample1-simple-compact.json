@@ -1,0 +1,15 @@
+{
+  "@context": {
+    "nc": "http://release.niem.gov/niem/niem-core/5.0/#",
+    "unece": "http://release.niem.gov/niem/codes/unece_rec20/5.0/#"
+  },
+  "nc:Person": {
+    "nc:PersonAgeMeasure": {
+      "unece:TimeUnitCode": "ANN",
+      "nc:MeasureDecimalValue": 42.5
+    },
+    "nc:PersonBirthDate": {
+      "nc:Date": "1978-01-01"
+    }
+  }
+}

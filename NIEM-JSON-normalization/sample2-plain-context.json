@@ -1,0 +1,5 @@
+{
+  "nc": "http://release.niem.gov/niem/niem-core/5.0/#",
+  "birth": "nc:PersonBirthDate",
+  "date": "nc:Date"
+}
