@@ -277,19 +277,38 @@ This stage converts literal values to objects holding properly-typed literal val
         }
         ```
         
-        The remaining properties are listed in the full instance below.
+        The remaining properties appear in the full instance below.
 
 ```
 {
   "@context": {
-    "nc": "http://release.niem.gov/niem/niem-core/5.0/",
+    "nc": "http://release.niem.gov/niem/niem-core/5.0/#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "unece": "http://release.niem.gov/niem/codes/unece_rec20/5.0/#",
     "xs": "http://www.w3.org/2001/XMLSchema#"
   },
-  "nc:Date": {
-    "rdf:value": {
-      "@value": "1970-01-01",
-      "@type": "xs:date"
+  "nc:Person": {
+    "nc:PersonAgeMeasure": {
+      "unece:TimeUnitCode": {
+        "rdf:value": {
+          "@value": "ANN",
+          "@type": "xs:token"
+        }
+      },
+      "nc:MeasureDecimalValue": {
+        "rdf:value": {
+          "@value": "42.5",
+          "@type": "xs:decimal"
+        }
+      }
+    },
+    "nc:PersonBirthDate": {
+      "nc:Date": {
+        "rdf:value": {
+          "@value": "1978-01-01",
+          "@type": "xs:date"
+        }
+      }
     }
   }
 }
